@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1622">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>藏经阁偷经 · 鸠摩智</title>
+<style>
+:root{
+  --paper:#f3eddf;--card:#fffbf1;--ink:#191714;--coral:#ff5a36;--cobalt:#2947ff;
+  --lime:#c9f24d;--sun:#ffc83d;--teal:#17a398;--purple:#7a5cff;--muted:#6e675b;
+  --night:#0f1622;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:#080d14;color:var(--ink);overscroll-behavior:none;touch-action:manipulation;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-user-select:none;user-select:none;display:flex;justify-content:center;
+}
+#app{position:relative;width:100%;max-width:440px;min-height:100dvh;background:var(--night);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:9px 10px 7px;background:#0c121c;border-bottom:2px solid #1e2938;position:relative;z-index:5}
+.seal{width:32px;height:32px;border-radius:9px;background:var(--sun);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;border:2px solid #191714;flex:none;transform:rotate(-4deg);box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.brand b{display:block;font-size:15px;font-weight:900;color:#fff5e6;letter-spacing:.02em;line-height:1.1}
+.brand small{display:block;font-size:10px;color:#8b97a8;font-weight:700;margin-top:1px}
+.hud{margin-left:auto;display:flex;gap:5px;align-items:center}
+.pill{background:#182231;border:1.5px solid #2a3a50;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:800;color:#aeb9c9;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.pill b{font-size:14px;color:#fff5e6;font-variant-numeric:tabular-nums;line-height:1}
+.pill.time b{color:var(--sun)}
+.pill.lives b{color:#ff8d70;letter-spacing:1px}
+.pill.score b{color:var(--lime)}
+#banner{position:relative;margin:8px 10px 0;border-radius:16px;border:2px solid #2a3a50;overflow:hidden;background:#0c1420;flex:none}
+#banner svg{display:block;width:100%;height:auto}
+#combo{position:absolute;left:8px;bottom:7px;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;color:var(--ink);box-shadow:2px 2px 0 rgba(0,0,0,.4);opacity:0;transition:opacity .15s;pointer-events:none}
+#combo.on{opacity:1}
+#combo.pop{animation:pop .2s ease-out}
+@keyframes pop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(12,18,28,.94);border:1.5px solid var(--sun);color:#fff3d6;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;z-index:8;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1}
+#grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;padding:8px 10px;position:relative;min-height:0}
+#grid.shake{animation:shake .24s}
+@keyframes shake{0%{transform:translate(0)}25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,-2px)}100%{transform:translate(0)}}
+.cell{position:relative;border-radius:14px;border:2px solid #2b3a50;background:linear-gradient(180deg,#1b2a3d 0%,#221c18 45%,#2c2018 100%);overflow:hidden;cursor:pointer;min-height:92px;touch-action:manipulation}
+.cell::before{content:"";position:absolute;left:6%;right:6%;bottom:12%;height:6px;border-radius:3px;background:#4a3627;box-shadow:0 2px 0 rgba(0,0,0,.4);z-index:1}
+.cell .spines{position:absolute;left:10%;right:10%;bottom:15%;height:34%;display:flex;align-items:flex-end;gap:3px;z-index:0;opacity:.55}
+.cell .spines i{display:block;width:9%;border-radius:2px 2px 0 0;background:#5b6f8a}
+.cell .spines i:nth-child(2){height:80%;background:#ff5a36}
+.cell .spines i:nth-child(3){height:62%;background:#ffc83d}
+.cell .spines i:nth-child(4){height:88%;background:#2947ff}
+.cell .spines i:nth-child(5){height:70%;background:#17a398}
+.cell .spines i:nth-child(6){height:84%;background:#c9f24d}
+.cell .spines i:nth-child(7){height:58%;background:#7a5cff}
+.cell .spines i:nth-child(1){height:70%}
+.book{
+  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(var(--rot,-3deg));
+  width:58%;height:70%;border-radius:8px;border:2px solid #191714;
+  box-shadow:3px 3px 0 rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;letter-spacing:.12em;
+  font-size:clamp(15px,4.5vw,20px);font-weight:900;line-height:1.1;
+  background:var(--bg);color:var(--fg);z-index:2;
+  animation:bookin .16s ease-out;
+}
+.book.gold{box-shadow:0 0 18px rgba(255,200,61,.65),3px 3px 0 #191714;border-color:#191714;animation:bookin .16s ease-out,goldpulse 1s ease-in-out infinite alternate}
+@keyframes bookin{0%{transform:translate(-50%,-50%) rotate(var(--rot,-3deg)) scale(.55);opacity:0}100%{transform:translate(-50%,-50%) rotate(var(--rot,-3deg)) scale(1);opacity:1}}
+@keyframes goldpulse{from{filter:brightness(1)}to{filter:brightness(1.16)}}
+.book .life{position:absolute;left:5px;right:5px;bottom:4px;height:3px;background:rgba(0,0,0,.32);border-radius:9px;overflow:hidden}
+.book .life i{display:block;height:100%;background:currentColor;opacity:.85;width:100%}
+.book.gold .star{position:absolute;top:3px;left:50%;transform:translateX(-50%);font-size:9px;writing-mode:horizontal-tb;letter-spacing:0;color:#7a1f14}
+.cell.warn{outline:2px solid var(--sun);outline-offset:-2px;animation:warnpulse .42s ease-in-out infinite alternate}
+.cell.warn::after{content:"气墙将至";position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:10px;font-weight:900;color:var(--sun);background:rgba(12,18,28,.85);padding:1px 7px;border-radius:99px;white-space:nowrap;z-index:4;letter-spacing:.05em}
+@keyframes warnpulse{from{box-shadow:inset 0 0 0 0 rgba(255,200,61,0)}to{box-shadow:inset 0 0 22px 2px rgba(255,200,61,.55)}}
+.cell.sweep::before{content:"";position:absolute;inset:0;left:0;right:0;bottom:0;height:auto;border-radius:0;box-shadow:none;background:repeating-linear-gradient(115deg,rgba(255,200,61,.42) 0 12px,rgba(255,200,61,.14) 12px 24px);animation:sweepmove .55s linear infinite;z-index:3;pointer-events:none}
+.cell.sweep::after{content:"气 墙";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font-size:22px;font-weight:900;color:#fff8e6;text-shadow:0 0 12px #ffc83d,2px 2px 0 #7a1f14;letter-spacing:.12em;z-index:4;pointer-events:none;white-space:nowrap}
+@keyframes sweepmove{from{background-position:0 0}to{background-position:40px 0}}
+.cell.good{animation:goodflash .3s ease-out}
+@keyframes goodflash{0%{box-shadow:inset 0 0 0 4px var(--lime)}100%{box-shadow:inset 0 0 0 0 rgba(201,242,77,0)}}
+.cell.caught{animation:caughtflash .45s ease-out}
+@keyframes caughtflash{0%{box-shadow:inset 0 0 0 6px #ff5a36;background:#5a1f16}100%{box-shadow:inset 0 0 0 0 rgba(255,90,54,0)}}
+#popups{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.pop{position:absolute;transform:translate(-50%,-50%);font-size:15px;font-weight:900;color:var(--sun);text-shadow:0 0 3px rgba(10,14,22,.9),0 2px 0 rgba(10,14,22,.85);animation:rise .72s ease-out forwards;white-space:nowrap}
+.pop.bad{color:#ff7b5e}
+.pop.gray{color:#9aa4b2}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}
+footer{padding:5px 12px max(7px,env(safe-area-inset-bottom));font-size:10.5px;color:#728096;text-align:center;font-weight:600;background:#0c121c;border-top:1px solid #18222f;line-height:1.35;flex:none}
+
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px 14px;background:rgba(7,11,17,.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow-y:auto}
+.overlay.hidden{display:none}
+.sheet{width:100%;max-width:372px;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 rgba(0,0,0,.55);padding:20px 18px 18px;position:relative;max-height:calc(100dvh - 28px);overflow-y:auto}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:19px;pointer-events:none;background-image:radial-gradient(rgba(25,23,20,.12) 1px,transparent 1.5px);background-size:14px 14px;opacity:.6}
+.sheet>*{position:relative}
+.kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--ink);background:var(--sun);padding:3px 9px;border-radius:6px;transform:rotate(-2deg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.sheet h1{font-size:31px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:10px 0 2px}
+.sheet h1 em{font-style:normal;color:var(--coral)}
+.sheet .sub{font-size:13.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.story{margin-top:12px;font-size:13px;line-height:1.72;font-weight:600;color:#2c2822}
+.story b{background:linear-gradient(transparent 55%,rgba(255,200,61,.75) 55%);font-weight:900}
+.rules{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.rules li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.5;font-weight:700;color:#2c2822;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:7px 9px}
+.rules .n{flex:none;width:20px;height:20px;border-radius:6px;background:var(--ink);color:var(--sun);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rules li b{font-weight:900}
+.meta-row{display:flex;gap:8px;margin-top:12px}
+.meta{flex:1;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:8px 9px;text-align:center}
+.meta b{display:block;font-size:19px;font-weight:900;line-height:1}
+.meta span{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-top:2px}
+.btn{width:100%;margin-top:14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--coral);color:#fff;font-family:inherit;font-size:16px;font-weight:900;padding:13px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;letter-spacing:.02em}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink);margin-top:9px}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.fine{margin-top:10px;font-size:9.5px;line-height:1.5;color:var(--muted);font-weight:600;text-align:center}
+.rank-badge{display:inline-block;margin-top:8px;font-size:12px;font-weight:900;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.rank-title{font-size:32px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:10px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
+.result-grid .meta{padding:9px 4px}
+.result-grid .meta b{font-size:22px}
+.result-note{margin-top:10px;font-size:12.5px;font-weight:700;color:#2c2822;line-height:1.6;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:9px 10px}
+.result-note b{font-weight:900}
+#cardmodal{position:absolute;inset:0;z-index:40;background:rgba(7,11,17,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;overflow-y:auto}
+#cardmodal.on{display:flex}
+#cardmodal img{width:auto;max-width:82%;max-height:66dvh;border:3px solid var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);background:#f3eddf}
+#cardmodal .row{display:flex;gap:8px;width:100%;max-width:300px}
+#cardmodal .btn{margin-top:0;font-size:14px;padding:11px 8px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="seal">偷</div>
+    <div class="brand"><b>藏经阁偷经</b><small>鸠摩智 · 30 秒夜行</small></div>
+    <div class="hud">
+      <div class="pill time">⏱<b id="hud-time">30</b></div>
+      <div class="pill lives">命<b id="hud-lives">♥♥♥</b></div>
+      <div class="pill score">分<b id="hud-score">0</b></div>
+    </div>
+  </header>
+
+  <div id="banner">
+    <svg viewBox="0 0 360 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="40%" r="65%">
+          <stop offset="0" stop-color="#ffc83d" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#ffc83d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="360" height="96" fill="#0c1420"/>
+      <rect x="0" y="0" width="360" height="96" fill="url(#glow)"/>
+      <rect x="0" y="86" width="360" height="10" fill="#1a2433"/>
+      <rect x="0" y="84" width="360" height="3" fill="#2b3a50"/>
+      <!-- lantern -->
+      <line x1="180" y1="0" x2="180" y2="10" stroke="#3a2c20" stroke-width="2"/>
+      <rect x="172" y="10" width="16" height="20" rx="5" fill="#ffb347"/>
+      <rect x="175" y="13" width="10" height="14" rx="4" fill="#ffd98a"/>
+      <rect x="179" y="30" width="2" height="7" fill="#c9f24d"/>
+      <!-- 鸠摩智 -->
+      <g transform="translate(62,58)">
+        <ellipse cx="0" cy="26" rx="22" ry="5.5" fill="rgba(0,0,0,.4)"/>
+        <path d="M-17,25 Q-22,2 -10,-8 L10,-8 Q22,2 17,25 Z" fill="#8f1d1d" stroke="#2a0a0a" stroke-width="1.8"/>
+        <path d="M-12,22 Q-3,8 6,-6" stroke="#e8a33a" stroke-width="1.8" fill="none"/>
+        <path d="M11,22 Q6,8 0,-6" stroke="#c9402a" stroke-width="1.2" fill="none"/>
+        <circle cx="0" cy="-18" r="10.5" fill="#f0cfae" stroke="#2a0a0a" stroke-width="1.6"/>
+        <path d="M-8,-21 Q-4,-25 -1,-21" stroke="#3b3330" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M1,-21 Q4,-25 8,-21" stroke="#3b3330" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="-4" cy="-18" r="1.4" fill="#191714"/><circle cx="4" cy="-18" r="1.4" fill="#191714"/>
+        <circle cx="0" cy="-15" r="1.6" fill="#c21f1f"/>
+        <path d="M-11,-28 L11,-28 L8,-48 L-8,-48 Z" fill="#c21f1f" stroke="#2a0a0a" stroke-width="1.6"/>
+        <rect x="-12" y="-31" width="24" height="4.5" fill="#ffc83d"/>
+        <circle cx="0" cy="-45" r="2.4" fill="#ffe07a"/>
+        <path d="M-6,-48 L-11,-55 M6,-48 L11,-55" stroke="#ffc83d" stroke-width="1.3"/>
+        <!-- flame blade -->
+        <g transform="translate(20,0) rotate(.3)">
+          <path d="M0,0 Q18,-4 32,-14 Q17,3 2,7 Z" fill="#ff5a36"/>
+          <path d="M3,2 Q16,-3 26,-10 Q15,1 4,5 Z" fill="#ffc83d"/>
+        </g>
+      </g>
+      <!-- 扫地僧 -->
+      <g transform="translate(300,60)">
+        <ellipse cx="0" cy="22" rx="20" ry="5" fill="rgba(0,0,0,.4)"/>
+        <path d="M-15,22 Q-17,-5 -7,-11 L7,-11 Q17,-5 15,22 Z" fill="#7f786b" stroke="#191714" stroke-width="1.5"/>
+        <path d="M-5,-9 L7,-9 L3,9 L-7,9 Z" fill="#9a9282"/>
+        <path d="M-11,0 L10,5" stroke="#4c463c" stroke-width="2.4"/>
+        <circle cx="0" cy="-20" r="9.5" fill="#f2d6b8" stroke="#191714" stroke-width="1.4"/>
+        <path d="M-7,-22 Q-3.5,-25 -1,-22" stroke="#f6f3ec" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M1,-22 Q3.5,-25 7,-22" stroke="#f6f3ec" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="-3.5" cy="-19.5" r="1.2" fill="#191714"/><circle cx="3.5" cy="-19.5" r="1.2" fill="#191714"/>
+        <path d="M-5,-14 Q0,-8 5,-14 Q0,-12 -5,-14 Z" fill="#f6f3ec"/>
+        <!-- broom sweeping left -->
+        <g transform="translate(-13,2) rotate(-2.25)">
+          <line x1="0" y1="8" x2="0" y2="-28" stroke="#b98544" stroke-width="2.6"/>
+          <path d="M-7,-28 L7,-28 L9,-43 L-9,-43 Z" fill="#d9b36a" stroke="#8f6a35" stroke-width="1"/>
+        </g>
+        <path d="M-26,8 Q-38,-2 -44,-16" stroke="#ffc83d" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <text x="180" y="42" text-anchor="middle" fill="#ffc83d" font-size="13" font-weight="900" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">藏经阁 · 子夜</text>
+      <text x="180" y="59" text-anchor="middle" fill="#9aa7b8" font-size="9.5" font-weight="700" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">偷一本算一本，别被老和尚发现</text>
+    </svg>
+    <div id="combo">连击</div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="grid">
+    <div class="cell" data-i="0"></div><div class="cell" data-i="1"></div><div class="cell" data-i="2"></div>
+    <div class="cell" data-i="3"></div><div class="cell" data-i="4"></div><div class="cell" data-i="5"></div>
+    <div class="cell" data-i="6"></div><div class="cell" data-i="7"></div><div class="cell" data-i="8"></div>
+    <div id="popups"></div>
+  </div>
+  <footer>点按秘籍偷取 · 气墙扫过的经架别碰 · 连击越高倍率越高 · 离线可玩</footer>
+
+  <div class="overlay" id="intro">
+    <div class="sheet">
+      <span class="kicker">国风武侠 · 轻交互</span>
+      <h1>藏经阁<em>偷经</em></h1>
+      <div class="sub">鸠摩智 · 三十秒 · 九座经架</div>
+      <p class="story">藏经阁的灯半明半暗。吐蕃国师换上夜行衣，打算把少林绝技<b>「借阅」一遍</b>——只要别被那个扫地的老和尚发现。</p>
+      <ul class="rules">
+        <li><span class="n">1</span><span><b>点按秘籍</b>：立刻偷走加分，连击越高得分倍率越高（最高 ×4）。</span></li>
+        <li><span class="n">2</span><span><b>躲开气墙</b>：经架先亮「气墙将至」再横扫，横扫时出手会被抓、扣 1 条命。</span></li>
+        <li><span class="n">3</span><span><b>金色《易筋经》</b>：稀有，一本顶三本；30 秒内看你能偷几本。</span></li>
+      </ul>
+      <div class="meta-row">
+        <div class="meta"><b id="best-intro">0</b><span>本机最高分</span></div>
+        <div class="meta"><b>30s</b><span>一局时长</span></div>
+        <div class="meta"><b>3 命</b><span>被气墙抓到</span></div>
+      </div>
+      <button class="btn" id="btn-start">翻墙入阁 · 开始偷经</button>
+      <p class="fine">原创矢量角色与玩法 · 不联网、不收集个人信息 · 虚拟演绎请勿模仿 · 角色名号仅供同人娱乐，正式申请与商用请替换为原创名号</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="result">
+    <div class="sheet">
+      <span class="kicker" id="res-kicker">偷经结算 · 夜色将明</span>
+      <div class="rank-title" id="res-title">吐蕃国师</div>
+      <span class="rank-badge" id="res-badge">本局头衔</span>
+      <div class="result-grid">
+        <div class="meta"><b id="res-score">0</b><span>总分</span></div>
+        <div class="meta"><b id="res-books">0</b><span>偷到秘籍</span></div>
+        <div class="meta"><b id="res-combo">0</b><span>最高连击</span></div>
+      </div>
+      <p class="result-note" id="res-note">国师满载而归，只是后山多了一个扫地的传说。</p>
+      <button class="btn lime" id="btn-card">生成成绩卡</button>
+      <button class="btn alt" id="btn-again">再偷一夜</button>
+    </div>
+  </div>
+
+  <div id="cardmodal">
+    <img id="cardimg" alt="成绩卡">
+    <div class="row">
+      <button class="btn lime" id="btn-save">保存图片</button>
+      <button class="btn alt" id="btn-closecard">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const COL={paper:'#f3eddf',card:'#fffbf1',ink:'#191714',coral:'#ff5a36',cobalt:'#2947ff',lime:'#c9f24d',sun:'#ffc83d',teal:'#17a398',purple:'#7a5cff',muted:'#6e675b'};
+const TITLES=['易筋经','洗髓经','金钟罩','拈花指','般若掌','罗汉拳','达摩剑','狮子吼','一指禅','铁布衫','韦陀掌','伏魔功'];
+const PALETTES=[
+  {bg:'linear-gradient(160deg,#ff8668,#ff5a36)',fg:'#fff'},
+  {bg:'linear-gradient(160deg,#59d3c8,#17a398)',fg:'#fff'},
+  {bg:'linear-gradient(160deg,#8ea0ff,#2947ff)',fg:'#fff'},
+  {bg:'linear-gradient(160deg,#b6a2ff,#7a5cff)',fg:'#fff'},
+  {bg:'linear-gradient(160deg,#dff77e,#b6df3c)',fg:'#191714'}
+];
+const TOTAL=30;
+const cells=[0,1,2,3,4,5,6,7,8].map(i=>document.querySelector('.cell[data-i="'+i+'"]'));
+const grid=$('grid'),popups=$('popups'),toastEl=$('toast'),comboEl=$('combo');
+let S=null,raf=0,last=0,cardURL='',lastResult=null,AC=null;
+
+// static spines in each cell
+cells.forEach((c,i)=>{
+  const sp=document.createElement('div'); sp.className='spines';
+  const n=4+(i%3);
+  for(let k=0;k<n;k++) sp.appendChild(document.createElement('i'));
+  c.appendChild(sp);
+});
+
+function beep(freq,dur,type,vol){
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||'triangle'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.04,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+(dur||0.08));
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+(dur||0.08)+0.01);
+  }catch(e){}
+}
+function bestScore(){ try{return parseInt(localStorage.getItem('wuxia_jiumo_best')||'0',10)||0;}catch(e){return 0;} }
+function saveBest(v){ try{localStorage.setItem('wuxia_jiumo_best',String(v));}catch(e){} }
+
+function newState(){
+  S={running:false,ended:false,elapsed:0,score:0,lives:3,combo:0,maxCombo:0,stolen:0,caught:0,
+     books:[null,null,null,null,null,null,null,null,null],spawnTimer:0.35,sweepTimer:2.3,
+     sweep:{phase:null,kind:null,idx:-1,t:0},bookSeq:0,toastT:0,toast:'',result:null};
+  return S;
+}
+function comboMult(){ return 1+Math.min(3,Math.floor((S?S.combo:0)/6)); }
+function setToast(t,dur){ if(!S) return; S.toast=t; S.toastT=dur||1.4; toastEl.textContent=t; toastEl.classList.add('on'); }
+function inLine(cellIdx,kind,idx){ return kind==='row' ? Math.floor(cellIdx/3)===idx : cellIdx%3===idx; }
+function cellOf(i){ return cells[i]; }
+
+function updateHud(){
+  if(!S) return;
+  $('hud-time').textContent=String(Math.max(0,Math.ceil(TOTAL-S.elapsed)));
+  $('hud-lives').textContent='♥'.repeat(Math.max(0,S.lives))+'♡'.repeat(Math.max(0,3-S.lives));
+  $('hud-score').textContent=String(S.score);
+  if(S.combo>=2){
+    const m=comboMult();
+    comboEl.textContent='连击 '+S.combo+(m>1?' · ×'+m:'');
+    comboEl.classList.add('on');
+  } else comboEl.classList.remove('on');
+}
+
+function spawnBook(){
+  const empty=[];
+  for(let i=0;i<9;i++) if(!S.books[i] && !(S.sweep.phase==='sweep' && inLine(i,S.sweep.kind,S.sweep.idx))) empty.push(i);
+  if(!empty.length) return;
+  const i=empty[Math.floor(Math.random()*empty.length)];
+  const gold=Math.random()<0.11;
+  const life=gold?1.15:(1.85-Math.min(0.45,S.elapsed*0.018)+Math.random()*0.18);
+  const title=gold?'易筋经':TITLES[1+Math.floor(Math.random()*(TITLES.length-1))];
+  const pal=gold?{bg:'linear-gradient(160deg,#ffe89a,#ffc83d)',fg:'#191714'}:PALETTES[Math.floor(Math.random()*PALETTES.length)];
+  const val=gold?30:10;
+  const book={id:++S.bookSeq,title,value:val,gold,life,t:0,pal,rot:(Math.random()*8-4).toFixed(1)+'deg'};
+  S.books[i]=book;
+  const el=document.createElement('div');
+  el.className='book'+(gold?' gold':'');
+  el.style.setProperty('--bg',pal.bg); el.style.setProperty('--fg',pal.fg); el.style.setProperty('--rot',book.rot);
+  el.innerHTML=(gold?'<span class="star">★</span>':'')+'<span>'+title+'</span><span class="life"><i></i></span>';
+  el.dataset.i=String(i);
+  cellOf(i).appendChild(el);
+  book.el=el; book.lifeEl=el.querySelector('.life i');
+}
+
+function removeBook(i,opts){
+  const b=S.books[i]; if(!b) return;
+  S.books[i]=null;
+  if(b.el && b.el.parentNode) b.el.parentNode.removeChild(b.el);
+  const c=cellOf(i);
+  if(opts&&opts.good){ c.classList.remove('good'); void c.offsetWidth; c.classList.add('good'); }
+  if(opts&&opts.caught){ c.classList.remove('caught'); void c.offsetWidth; c.classList.add('caught'); }
+}
+
+function popupAt(i,text,cls){
+  const c=cellOf(i), r=c.getBoundingClientRect(), gr=grid.getBoundingClientRect();
+  const p=document.createElement('div');
+  p.className='pop'+(cls?' '+cls:'');
+  p.textContent=text;
+  p.style.left=(r.left-gr.left+r.width/2)+'px';
+  p.style.top=(r.top-gr.top+r.height*0.42)+'px';
+  popups.appendChild(p);
+  setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); },760);
+}
+
+function shakeGrid(){ grid.classList.remove('shake'); void grid.offsetWidth; grid.classList.add('shake'); }
+
+function startSweep(){
+  const kind=Math.random()<0.5?'row':'col';
+  const idx=Math.floor(Math.random()*3);
+  S.sweep={phase:'warn',kind:kind,idx:idx,t:0};
+  for(let i=0;i<9;i++) if(inLine(i,kind,idx)) cellOf(i).classList.add('warn');
+  setToast((kind==='row'?'第 '+(idx+1)+' 排':'第 '+(idx+1)+' 列')+'经架：气墙将至！',1.1);
+  beep(300,0.09,'sine',0.03);
+}
+function beginSweepPhase(){
+  S.sweep.phase='sweep'; S.sweep.t=0;
+  for(let i=0;i<9;i++) if(inLine(i,S.sweep.kind,S.sweep.idx)){
+    cellOf(i).classList.remove('warn'); cellOf(i).classList.add('sweep');
+  }
+  beep(190,0.2,'sawtooth',0.045);
+}
+function endSweep(){
+  const {kind,idx}=S.sweep;
+  for(let i=0;i<9;i++) if(inLine(i,kind,idx)){
+    const c=cellOf(i);
+    if(S.books[i]) removeBook(i,{});
+    c.classList.remove('warn','sweep');
+  }
+  S.sweep={phase:null,kind:null,idx:-1,t:0};
+  const k=Math.min(1,S.elapsed/26);
+  S.sweepTimer=3.3-1.1*k+Math.random()*0.5;
+}
+
+function tapCell(i){
+  if(!S||!S.running||S.ended) return;
+  const sw=S.sweep;
+  const inSweep=sw.phase==='sweep' && inLine(i,sw.kind,sw.idx);
+  const b=S.books[i];
+  if(inSweep){
+    // caught by the qi wall (whether touching a book or the shelf)
+    if(b){
+      removeBook(i,{caught:true});
+      S.lives-=1; S.caught++; S.combo=0; S.score=Math.max(0,S.score-10);
+      popupAt(i,'被抓 -10','bad');
+      setToast('被扫地僧的气墙扫到！扣 1 条命',1.5);
+      shakeGrid(); beep(110,0.25,'sawtooth',0.06);
+      updateHud();
+      if(S.lives<=0){ endGame('caught'); }
+    } else {
+      popupAt(i,'别碰气墙','bad'); shakeGrid(); beep(140,0.12,'sawtooth',0.04);
+      S.combo=0; updateHud();
+    }
+    return;
+  }
+  if(!b){
+    // empty tap
+    S.combo=0; popupAt(i,'扑空','gray'); updateHud(); return;
+  }
+  // steal
+  S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+  const m=comboMult();
+  const gain=b.value*m;
+  S.score+=gain; S.stolen++;
+  popupAt(i,'+'+gain+(b.gold?' ★':''),b.gold?'':(m>1?'':''));
+  removeBook(i,{good:true});
+  beep(b.gold?720:480+Math.min(360,S.combo*16),b.gold?0.16:0.055,'triangle',0.045);
+  // spawn replacement quicker? keep natural
+  updateHud();
+}
+
+function update(dt){
+  if(!S||!S.running||S.ended) return;
+  S.elapsed+=dt;
+  if(S.toastT>0){ S.toastT-=dt; if(S.toastT<=0) toastEl.classList.remove('on'); }
+  if(S.elapsed>=TOTAL){ S.elapsed=TOTAL; updateHud(); endGame('time'); return; }
+
+  // book lifetimes
+  for(let i=0;i<9;i++){
+    const b=S.books[i];
+    if(!b) continue;
+    b.t+=dt;
+    const rem=1-b.t/b.life;
+    if(b.lifeEl) b.lifeEl.style.width=Math.max(0,rem*100)+'%';
+    if(b.t>=b.life){
+      // vanished quietly
+      removeBook(i,{});
+    }
+  }
+
+  // sweep state machine
+  if(S.sweep.phase){
+    S.sweep.t+=dt;
+    // during sweep phase, books in line disappear when phase ends
+    if(S.sweep.phase==='warn' && S.sweep.t>=0.78){ beginSweepPhase(); }
+    else if(S.sweep.phase==='sweep' && S.sweep.t>=1.05){ endSweep(); }
+  } else {
+    S.sweepTimer-=dt;
+    if(S.sweepTimer<=0 && S.elapsed>2.4) startSweep();
+  }
+
+  // spawn
+  S.spawnTimer-=dt;
+  if(S.spawnTimer<=0){
+    const active=S.books.filter(Boolean).length;
+    if(active<4) spawnBook();
+    const k=Math.min(1,S.elapsed/26);
+    S.spawnTimer=(0.62-0.2*k)*(0.82+Math.random()*0.4);
+  }
+  updateHud();
+}
+
+function rankFor(score){
+  if(score>=620) return {name:'传说 · 夜行客',sub:'国师来去无踪，只留下半页《易筋经》的传说。',color:COL.lime};
+  if(score>=400) return {name:'火焰刀宗师',sub:'秘籍装满一包袱，扫地僧却连眼皮都没抬。',color:COL.sun};
+  if(score>=240) return {name:'吐蕃国师',sub:'轻功不错，就是脚步声大了点。',color:COL.coral};
+  if(score>=100) return {name:'偷经小沙弥',sub:'偷到了几本，也差点被扫帚扫到。',color:COL.cobalt};
+  return {name:'藏经阁门外汉',sub:'只摸到门框，老和尚的扫帚已经等在门口。',color:'#a89f8c'};
+}
+
+function endGame(reason){
+  if(!S||S.ended) return;
+  S.ended=true; S.running=false;
+  if(S.sweep.phase){
+    for(let i=0;i<9;i++){ cellOf(i).classList.remove('warn','sweep'); }
+    S.sweep={phase:null,kind:null,idx:-1,t:0};
+  }
+  const rank=rankFor(S.score);
+  const isBest=S.score>bestScore();
+  if(isBest) saveBest(S.score);
+  lastResult={score:S.score,stolen:S.stolen,maxCombo:S.maxCombo,caught:S.caught,lives:S.lives,rank:rank,reason:reason,isBest:isBest,timeUsed:Math.min(TOTAL,Math.round(S.elapsed))};
+  $('res-kicker').textContent=reason==='caught'?'被请出藏经阁 · 提前收工':'偷经结算 · 夜色将明';
+  $('res-title').textContent=rank.name;
+  const badge=$('res-badge'); badge.textContent=isBest?'新纪录 · 本机最高分':'本局头衔'; badge.style.background=rank.color;
+  $('res-score').textContent=String(S.score);
+  $('res-books').textContent=String(S.stolen);
+  $('res-combo').textContent=String(S.maxCombo);
+  let note=rank.sub;
+  if(reason==='caught') note+=' 被扫地僧的气墙抓住三次，只好提着空包袱翻墙走了。';
+  else if(S.caught>0) note+=' 中途被气墙扫到 '+S.caught+' 次。';
+  $('res-note').textContent=note;
+  setTimeout(function(){ if(S&&S.ended) $('result').classList.remove('hidden'); },320);
+}
+
+function loop(ts){
+  raf=requestAnimationFrame(loop);
+  if(!last) last=ts;
+  let dt=(ts-last)/1000; last=ts;
+  if(dt>0.05) dt=0.05;
+  update(dt);
+}
+function startGame(){
+  // clear any books
+  for(let i=0;i<9;i++){ if(S&&S.books[i]) removeBook(i,{}); cellOf(i).classList.remove('warn','sweep'); }
+  $('intro').classList.add('hidden'); $('result').classList.add('hidden');
+  $('cardmodal').classList.remove('on');
+  newState(); S.running=true; updateHud();
+  last=0;
+  if(!raf) raf=requestAnimationFrame(loop);
+  setToast('灯半明半暗，开工！',1.2);
+  beep(340,0.12,'triangle',0.04);
+}
+
+grid.addEventListener('pointerdown',function(e){
+  e.preventDefault();
+  const c=e.target.closest ? e.target.closest('.cell') : null;
+  if(!c) return;
+  tapCell(parseInt(c.dataset.i,10));
+},{passive:false});
+grid.addEventListener('contextmenu',function(e){e.preventDefault();});
+$('btn-start').addEventListener('click',startGame);
+$('btn-again').addEventListener('click',startGame);
+
+/* ---------- share card ---------- */
+function rr(c,x,y,w,h,r){ if(c.roundRect){c.beginPath();c.roundRect(x,y,w,h,r);return;} const q=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+q,y); c.arcTo(x+w,y,x+w,y+h,q); c.arcTo(x+w,y+h,x,y+h,q); c.arcTo(x,y+h,x,y,q); c.arcTo(x,y,x+w,y,q); c.closePath(); }
+function fillRR(c,x,y,w,h,r,fill,stroke,lw){ rr(c,x,y,w,h,r); if(fill){c.fillStyle=fill;c.fill();} if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1.5;c.stroke();} }
+function wrapText(c,text,x,y,maxW,lh){
+  let line='',yy=y;
+  for(const ch of text){
+    if(c.measureText(line+ch).width>maxW){ c.fillText(line,x,yy); line=ch; yy+=lh; } else line+=ch;
+  }
+  if(line) c.fillText(line,x,yy);
+  return yy;
+}
+function drawCard(res){
+  const CW=720,CH=1080, c=document.createElement('canvas'); c.width=CW; c.height=CH;
+  const g=c.getContext('2d');
+  g.fillStyle='#f3eddf'; g.fillRect(0,0,CW,CH);
+  g.fillStyle='rgba(25,23,20,.13)'; for(let y=10;y<CH;y+=18) for(let x=10;x<CW;x+=18){ g.beginPath(); g.arc(x,y,1.4,0,6.28); g.fill(); }
+  g.strokeStyle='#191714'; g.lineWidth=6; g.strokeRect(26,26,CW-52,CH-52);
+  g.strokeStyle='rgba(25,23,20,.25)'; g.lineWidth=2; g.strokeRect(38,38,CW-76,CH-76);
+  // header
+  fillRR(g,56,56,64,64,18,'#ffc83d','#191714',4);
+  g.fillStyle='#191714'; g.textAlign='center'; g.textBaseline='middle'; g.font='900 36px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('偷',88,90);
+  g.textAlign='left'; g.fillStyle='#191714'; g.font='900 30px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('藏经阁偷经',136,82);
+  g.fillStyle='#6e675b'; g.font='700 19px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('鸠摩智 · 30 秒夜行',136,112);
+  // score
+  g.textBaseline='alphabetic'; g.textAlign='left'; g.fillStyle='#ff5a36'; g.font='900 22px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('本局总分',56,174);
+  const sstr=String(res.score);
+  g.fillStyle='#191714'; g.font='900 '+(sstr.length>=4?112:150)+'px -apple-system,"PingFang SC",sans-serif'; g.fillText(sstr,52,310);
+  g.fillStyle='#6e675b'; g.font='800 26px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('分',540,306);
+  // rank pill
+  const rw=Math.min(600,Math.max(320,res.rank.name.length*44+80));
+  fillRR(g,56,342,rw,72,20,res.rank.color,'#191714',4);
+  g.fillStyle='#191714'; g.font='900 38px "PingFang SC","Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(res.rank.name,56+rw/2,380);
+  g.textBaseline='alphabetic';
+  // stats
+  const sx=56,sy=446,sw=608,sh=138;
+  fillRR(g,sx,sy,sw,sh,22,'#fffbf1','#191714',4);
+  const stats=[['偷到秘籍',String(res.stolen)],['最高连击',String(res.maxCombo)],['被抓次数',String(res.caught)],['用时',res.timeUsed+'s']];
+  stats.forEach(function(st,i){
+    const bx=sx+22+i*146;
+    if(i>0){ g.strokeStyle='rgba(25,23,20,.18)'; g.lineWidth=2; g.beginPath(); g.moveTo(bx-12,sy+26); g.lineTo(bx-12,sy+sh-26); g.stroke(); }
+    g.textAlign='center'; g.fillStyle='#191714'; g.font='900 36px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText(st[1],bx+58,sy+64);
+    g.fillStyle='#6e675b'; g.font='800 18px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText(st[0],bx+58,sy+104);
+  });
+  // illustration
+  const px=56,py=616,pw=608,ph=262;
+  fillRR(g,px,py,pw,ph,24,'#0f1b2b','#191714',4);
+  g.save(); rr(g,px,py,pw,ph,24); g.clip();
+  const lg=g.createRadialGradient(px+390,py+50,10,px+390,py+50,240);
+  lg.addColorStop(0,'rgba(255,176,64,.38)'); lg.addColorStop(1,'rgba(255,176,64,0)');
+  g.fillStyle=lg; g.fillRect(px,py,pw,ph);
+  g.fillStyle='#1c2c3f'; for(let i=0;i<5;i++) g.fillRect(px,py+40+i*44,pw,2);
+  // shelf
+  g.fillStyle='#2d2018'; g.fillRect(px,py,86,ph);
+  const bookCols=['#ff5a36','#ffc83d','#2947ff','#17a398','#c9f24d','#7a5cff'];
+  for(let r=0;r<4;r++){ for(let k=0;k<5;k++){ if((r*3+k)%4===3) continue; g.fillStyle=bookCols[(r+k)%bookCols.length]; g.fillRect(px+8+k*14,py+18+r*62+(k%2)*6,10,42); } g.fillStyle='#4a3627'; g.fillRect(px+4,py+56+r*62,74,5); }
+  // big 鸠摩智
+  g.save(); g.translate(px+235,py+196); g.scale(2.6,2.6);
+  g.fillStyle='rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(0,26,24,6,0,0,6.28); g.fill();
+  g.fillStyle='#8f1d1d'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.4; g.beginPath(); g.moveTo(-19,25); g.quadraticCurveTo(-24,2,-11,-9); g.lineTo(11,-9); g.quadraticCurveTo(24,2,19,25); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle='#e8a33a'; g.lineWidth=1.8; g.beginPath(); g.moveTo(-13,22); g.quadraticCurveTo(-3,8,7,-7); g.stroke();
+  g.fillStyle='#f0cfae'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.3; g.beginPath(); g.arc(0,-19,12,0,6.28); g.fill(); g.stroke();
+  g.strokeStyle='#3b3330'; g.lineWidth=2.2; g.lineCap='round';
+  g.beginPath(); g.moveTo(-9,-24); g.quadraticCurveTo(-4,-28,-1,-23); g.stroke();
+  g.beginPath(); g.moveTo(1,-23); g.quadraticCurveTo(4,-28,9,-24); g.stroke();
+  g.fillStyle='#191714'; [-4.5,4.5].forEach(function(ex){g.beginPath();g.arc(ex,-20,1.6,0,6.28);g.fill();});
+  g.fillStyle='#c21f1f'; g.beginPath(); g.arc(0,-17,1.9,0,6.28); g.fill();
+  g.strokeStyle='#5a2a1a'; g.lineWidth=1.6; g.beginPath(); g.moveTo(-4,-12); g.quadraticCurveTo(0,-9,4,-12); g.stroke();
+  g.fillStyle='#c21f1f'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.5; g.beginPath(); g.moveTo(-12,-30); g.lineTo(12,-30); g.lineTo(9,-52); g.lineTo(-9,-52); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle='#ffc83d'; g.fillRect(-13,-34,26,5);
+  g.fillStyle='#ffe07a'; g.beginPath(); g.arc(0,-49,2.6,0,6.28); g.fill();
+  g.strokeStyle='#ffc83d'; g.lineWidth=1.4; g.beginPath(); g.moveTo(-7,-52); g.lineTo(-12,-59); g.moveTo(7,-52); g.lineTo(12,-59); g.stroke();
+  // flame blade
+  g.save(); g.translate(22,0); g.rotate(.3);
+  g.fillStyle='#ff5a36'; g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(22,-5,38,-17); g.quadraticCurveTo(20,4,3,9); g.closePath(); g.fill();
+  g.fillStyle='#ffc83d'; g.beginPath(); g.moveTo(3,3); g.quadraticCurveTo(19,-4,31,-13); g.quadraticCurveTo(18,2,5,7); g.closePath(); g.fill();
+  g.restore();
+  g.restore();
+  // small sweeping monk right
+  g.save(); g.translate(px+505,py+176); g.scale(2.0,2.0);
+  g.fillStyle='rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(0,22,20,5,0,0,6.28); g.fill();
+  g.fillStyle='#7f786b'; g.beginPath(); g.moveTo(-15,22); g.quadraticCurveTo(-17,-5,-7,-11); g.lineTo(7,-11); g.quadraticCurveTo(17,-5,15,22); g.closePath(); g.fill();
+  g.fillStyle='#f2d6b8'; g.beginPath(); g.arc(0,-20,10,0,6.28); g.fill();
+  g.strokeStyle='#f6f3ec'; g.lineWidth=2.2; g.lineCap='round';
+  g.beginPath(); g.moveTo(-7,-22); g.quadraticCurveTo(-3.5,-26,-1,-22); g.stroke();
+  g.beginPath(); g.moveTo(1,-22); g.quadraticCurveTo(3.5,-26,7,-22); g.stroke();
+  g.fillStyle='#191714'; [-3.5,3.5].forEach(function(ex){g.beginPath();g.arc(ex,-19,1.3,0,6.28);g.fill();});
+  g.fillStyle='#f6f3ec'; g.beginPath(); g.moveTo(-5,-14); g.quadraticCurveTo(0,-8,5,-14); g.quadraticCurveTo(0,-12,-5,-14); g.fill();
+  g.save(); g.translate(-14,2); g.rotate(-2.2);
+  g.strokeStyle='#b98544'; g.lineWidth=2.8; g.beginPath(); g.moveTo(0,8); g.lineTo(0,-30); g.stroke();
+  g.fillStyle='#d9b36a'; g.beginPath(); g.moveTo(-7,-30); g.lineTo(7,-30); g.lineTo(9,-46); g.lineTo(-9,-46); g.closePath(); g.fill();
+  g.restore();
+  g.restore();
+  // speech bubble
+  fillRR(g,px+300,py+26,240,54,16,'#fffbf1','#191714',3);
+  g.fillStyle='#191714'; g.font='900 22px "PingFang SC","Microsoft YaHei",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(res.caught>=1?'阿弥陀佛，施主又来了？':'施主，经书放回去',px+420,py+53);
+  g.textBaseline='alphabetic';
+  g.restore();
+  // note
+  g.textAlign='left'; g.fillStyle='#2c2822'; g.font='700 24px "PingFang SC","Microsoft YaHei",sans-serif';
+  wrapText(g,'「'+res.rank.sub+'」—— 夜半藏经阁，三十秒，九座经架。',56,922,608,36);
+  g.strokeStyle='rgba(25,23,20,.25)'; g.lineWidth=2; g.beginPath(); g.moveTo(56,984); g.lineTo(664,984); g.stroke();
+  g.fillStyle='#ff5a36'; g.font='900 22px "PingFang SC","Microsoft YaHei",sans-serif'; g.textAlign='left'; g.fillText('抖音小站 · 藏经阁偷经',56,1022);
+  g.fillStyle='#6e675b'; g.font='700 17px "PingFang SC","Microsoft YaHei",sans-serif'; g.textAlign='right'; g.fillText('来试试你能偷到几本秘籍？',664,1021);
+  return c;
+}
+$('btn-card').addEventListener('click',function(){
+  if(!lastResult) return;
+  const cc=drawCard(lastResult);
+  cardURL=cc.toDataURL('image/png');
+  $('cardimg').src=cardURL;
+  $('cardmodal').classList.add('on');
+});
+$('btn-closecard').addEventListener('click',function(){ $('cardmodal').classList.remove('on'); });
+$('btn-save').addEventListener('click',function(){
+  if(!cardURL) return;
+  const a=document.createElement('a'); a.href=cardURL; a.download='藏经阁偷经-成绩卡.png';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+// boot
+newState();
+$('best-intro').textContent=String(bestScore());
+updateHud();
+
+// test hook
+window.__jiumo={
+  start:startGame,
+  state:function(){ return S; },
+  tap:function(i){ tapCell(i); },
+  spawn:function(){ spawnBook(); },
+  forceSweep:function(kind,idx,phase){
+    if(!S) return;
+    S.sweep={phase:phase||'warn',kind:kind||'row',idx:idx==null?0:idx,t:0};
+    for(let i=0;i<9;i++){ cellOf(i).classList.remove('warn','sweep'); if(inLine(i,S.sweep.kind,S.sweep.idx)) cellOf(i).classList.add(S.sweep.phase==='sweep'?'sweep':'warn'); }
+  },
+  end:function(reason){ endGame(reason||'time'); },
+  card:function(){ return lastResult?drawCard(lastResult).toDataURL('image/png'):''; },
+  comboMult:comboMult
+};
+})();
+</script>
+</body>
+</html>
