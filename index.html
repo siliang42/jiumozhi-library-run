@@ -100,6 +100,72 @@ header{display:flex;align-items:center;gap:8px;padding:9px 10px 7px;background:#
 @keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}
 footer{padding:5px 12px max(7px,env(safe-area-inset-bottom));font-size:10.5px;color:#728096;text-align:center;font-weight:600;background:#0c121c;border-top:1px solid #18222f;line-height:1.35;flex:none}
 
+
+/* ---------- interaction polish: pointer follow, qi wall wave, flying book, banner acting ---------- */
+.cell{transition:transform .08s ease-out,border-color .12s ease-out,box-shadow .12s ease-out}
+.book{transition:transform .1s ease-out,filter .15s ease-out}
+@media (hover:hover){
+  .cell:hover{border-color:#718aac;box-shadow:inset 0 0 0 1px rgba(255,224,160,.16),inset 0 -22px 26px rgba(0,0,0,.36),0 0 0 1px rgba(255,200,61,.26)}
+  .cell:hover .book{transform:translate(-50%,-50%) rotate(var(--rot,-3deg)) scale(1.035)}
+}
+.cell.hit{animation:cellhit .16s ease-out}
+@keyframes cellhit{0%{transform:scale(.972);filter:brightness(1.09)}100%{transform:scale(1);filter:none}}
+.cell.warn{animation:warnpulse .42s ease-in-out infinite alternate}
+.cell.good{animation:goodflash .3s ease-out}
+.cell.caught{animation:caughtflash .45s ease-out}
+.pop.rescue{color:#fff3c4}
+.cell .qi{position:absolute;left:9%;right:9%;bottom:2px;height:3px;border-radius:99px;background:linear-gradient(90deg,#ffc83d,#ff5a36);transform-origin:left center;transform:scaleX(0);opacity:0;z-index:5;pointer-events:none;box-shadow:0 0 6px rgba(255,200,61,.6)}
+.cell.warn .qi{opacity:1;animation:qifill .78s linear forwards}
+.cell.sweep .qi{opacity:0}
+@keyframes qifill{to{transform:scaleX(1)}}
+.cell.sweep::before{animation:sweepmove .55s linear infinite,sweepIn .2s ease-out both;animation-delay:calc(var(--d,0)*.085s),calc(var(--d,0)*.085s)}
+.cell.sweep::after{animation:sweepIn .2s ease-out both;animation-delay:calc(var(--d,0)*.085s + .04s)}
+@keyframes sweepIn{from{opacity:0}to{opacity:1}}
+.book.urgent{filter:drop-shadow(0 0 9px rgba(255,110,70,.85)) brightness(1.05)}
+.book.urgent .life i{background:linear-gradient(90deg,#ff5a36,#ffc83d)}
+#qiwave{position:absolute;left:0;top:0;display:none;pointer-events:none;z-index:5;border-radius:14px}
+#qiwave.on{display:block}
+#qiwave.on.row{left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:linear-gradient(90deg,transparent 0%,rgba(255,200,61,.2) 32%,rgba(255,236,160,.88) 50%,rgba(255,200,61,.2) 68%,transparent 100%);background-size:52% 100%;background-repeat:no-repeat;animation:qiwaveX .58s ease-out forwards}
+#qiwave.on.col{left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:linear-gradient(180deg,transparent 0%,rgba(255,200,61,.2) 32%,rgba(255,236,160,.88) 50%,rgba(255,200,61,.2) 68%,transparent 100%);background-size:100% 52%;background-repeat:no-repeat;animation:qiwaveY .58s ease-out forwards}
+@keyframes qiwaveX{from{background-position:-60% 0;opacity:0}18%{opacity:1}to{background-position:160% 0;opacity:0}}
+@keyframes qiwaveY{from{background-position:0 -60%;opacity:0}18%{opacity:1}to{background-position:0 160%;opacity:0}}
+#banner .banner-char{transition:transform .15s ease-out,filter .2s ease-out;will-change:transform;transform-origin:50% 100%}
+#banner-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#banner #banner-guoshi{transform:translate(var(--gx,0px),var(--gy,0px)) rotate(var(--gr,0deg))}
+#banner #banner-monk{transform:translate(var(--gx,0px),var(--gy,0px)) rotate(var(--gr,0deg))}
+#banner.art #banner-guoshi.on{animation:charBob 2.6s ease-in-out infinite}
+#banner.art #banner-monk.on{animation:charBob 2.2s ease-in-out -.8s infinite,monkIdleSweep 1.7s ease-in-out infinite}
+#banner.qi-sweep #banner-monk.on{animation:charBob 2.2s ease-in-out -.8s infinite,monkSweepHard .5s ease-in-out infinite alternate}
+@keyframes monkIdleSweep{0%,100%{rotate:0deg}32%{rotate:4deg}68%{rotate:-3deg}}
+@keyframes monkSweepHard{from{rotate:-5deg}to{rotate:7deg}}
+@keyframes charBob{0%,100%{translate:0 0}50%{translate:0 -2px}}
+#banner .banner-slash{position:absolute;top:-36%;left:-55%;width:48%;height:172%;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(255,200,61,0),rgba(255,214,110,.72) 35%,#fff8e0 50%,rgba(255,214,110,.72) 65%,rgba(255,200,61,0));opacity:0;transform:rotate(-16deg) translateX(0)}
+#banner.qi-warn{border-color:#ffc83d;animation:bannerWarn .42s ease-in-out infinite alternate}
+@keyframes bannerWarn{from{box-shadow:0 0 0 1px rgba(255,200,61,.25),0 0 10px rgba(255,200,61,.12)}to{box-shadow:0 0 0 2px rgba(255,200,61,.6),0 0 22px rgba(255,200,61,.4)}}
+#banner.qi-warn #banner-monk{filter:drop-shadow(0 0 14px rgba(255,206,90,.95)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+#banner.qi-sweep #banner-monk{transform:translate(-10px,1px) rotate(6deg) scale(1.04)}
+#banner.qi-sweep #banner-guoshi{transform:translate(-5px,2px) rotate(-5deg)}
+#banner.qi-sweep .banner-slash{animation:slashSweep .55s ease-out forwards}
+@keyframes slashSweep{0%{opacity:0;transform:rotate(-16deg) translateX(0)}18%{opacity:.95}100%{opacity:0;transform:rotate(-16deg) translateX(330%)}}
+#banner.caught{animation:bannerShake .3s ease-out;border-color:#ff5a36;box-shadow:0 0 0 2px rgba(255,90,54,.55),0 0 22px rgba(255,90,54,.45)}
+@keyframes bannerShake{0%{transform:translate(0)}25%{transform:translate(-5px,2px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px)}100%{transform:translate(0)}}
+#banner.caught #banner-monk{transform:translate(-16px,1px) rotate(9deg) scale(1.06);filter:drop-shadow(0 0 16px rgba(255,120,80,.95)) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+#banner.guoshi-steal #banner-guoshi{filter:brightness(1.12) drop-shadow(0 0 10px rgba(255,200,61,.85));transform:translate(var(--gx,0px),calc(var(--gy,0px) - 3px)) rotate(var(--gr,0deg)) scale(1.04)}
+.pill.bump b{animation:numBump .24s ease-out}
+@keyframes numBump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+.pill.time.urgent{border-color:#ff5a36;background:#2a1618}
+.pill.time.urgent b{color:#ff7b5e;animation:timeBlink .5s steps(2) infinite}
+@keyframes timeBlink{50%{opacity:.42}}
+.pill.lives.hit{animation:livesShake .34s ease-out}
+@keyframes livesShake{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}100%{transform:translateX(0)}}
+.flybook{position:fixed;z-index:45;pointer-events:none;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));will-change:transform,opacity}
+.flybook img{width:100%;height:100%;object-fit:contain;display:block}
+.flybook.gold{filter:drop-shadow(0 0 14px rgba(255,206,90,.95))}
+.flybook.plain{background:linear-gradient(160deg,#8ea0ff,#2947ff);color:#fff;border:2px solid #191714;border-radius:10px;font-weight:900;font-size:18px;writing-mode:vertical-rl}
+@media (prefers-reduced-motion: reduce){
+  #banner.art #banner-guoshi.on,#banner.art #banner-monk.on,#banner.qi-warn,#banner.qi-sweep #banner-monk.on{animation:none}
+}
+
 /* overlays */
 .overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px 14px;background:rgba(7,11,17,.82);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow-y:auto}
 .overlay.hidden{display:none}
@@ -218,6 +284,8 @@ footer{padding:5px 12px max(7px,env(safe-area-inset-bottom));font-size:10.5px;co
     </svg>
     <img id="banner-guoshi" class="banner-char left" alt="">
     <img id="banner-monk" class="banner-char right" alt="">
+    <i class="banner-slash" aria-hidden="true"></i>
+    <canvas id="banner-fx" aria-hidden="true"></canvas>
     <div id="combo">连击</div>
     <div id="toast"></div>
   </div>
@@ -226,6 +294,7 @@ footer{padding:5px 12px max(7px,env(safe-area-inset-bottom));font-size:10.5px;co
     <div class="cell" data-i="0"></div><div class="cell" data-i="1"></div><div class="cell" data-i="2"></div>
     <div class="cell" data-i="3"></div><div class="cell" data-i="4"></div><div class="cell" data-i="5"></div>
     <div class="cell" data-i="6"></div><div class="cell" data-i="7"></div><div class="cell" data-i="8"></div>
+    <div id="qiwave" aria-hidden="true"></div>
     <div id="popups"></div>
   </div>
   <footer>点按秘籍偷取 · 气墙扫过的经架别碰 · 连击越高倍率越高 · 离线可玩 · 含豆包 AI 辅助美术（AIGC 标识保留）</footer>
@@ -420,7 +489,10 @@ const PALETTES=[
 const TOTAL=30;
 const cells=[0,1,2,3,4,5,6,7,8].map(i=>document.querySelector('.cell[data-i="'+i+'"]'));
 const grid=$('grid'),popups=$('popups'),toastEl=$('toast'),comboEl=$('combo');
-let S=null,raf=0,last=0,cardURL='',lastResult=null,AC=null;
+let S=null,raf=0,last=0,cardURL='',lastResult=null,AC=null,NOISE=null;
+let BFX=null,BCTX=null,BFXW=0,BFXH=0;
+const BFXP=[];
+let BFX_T=0,BFX_AMB=0,BFX_SWEEP=0;
 
 // 经架上的陪衬旧书：直接用多色书皮素材缩略，和手上正在偷的经书同一套画风
 const SPINE_COLORS=['amber','red','jade','blue','purple','ink'];
@@ -433,6 +505,8 @@ cells.forEach((c,i)=>{
     else sp.appendChild(document.createElement('i'));
   }
   c.appendChild(sp);
+  const qi=document.createElement('span'); qi.className='qi'; qi.setAttribute('aria-hidden','true'); c.appendChild(qi);
+  c.setAttribute('aria-label','第'+(Math.floor(i/3)+1)+'排第'+(i%3+1)+'列经架');
 });
 
 function beep(freq,dur,type,vol){
@@ -445,6 +519,173 @@ function beep(freq,dur,type,vol){
     o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+(dur||0.08)+0.01);
   }catch(e){}
 }
+function whoosh(vol){
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(!NOISE){
+      const len=Math.floor(AC.sampleRate*0.3), buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+      NOISE=buf;
+    }
+    const src=AC.createBufferSource(); src.buffer=NOISE;
+    const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=760; f.Q.value=.8;
+    const g=AC.createGain(); g.gain.setValueAtTime(vol||0.08,AC.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.28);
+    src.connect(f); f.connect(g); g.connect(AC.destination); src.start();
+  }catch(e){}
+}
+function retrigger(el,cls,ms){
+  if(!el) return;
+  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  clearTimeout(el['_t_'+cls]); el['_t_'+cls]=setTimeout(function(){ el.classList.remove(cls); },ms||260);
+}
+function bannerClass(cls,ms){
+  const b=$('banner'); if(!b) return;
+  b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls);
+  clearTimeout(b['_t_'+cls]); b['_t_'+cls]=setTimeout(function(){ b.classList.remove(cls); },ms||400);
+}
+function aimBanner(i,strong){
+  const b=$('banner'); if(!b||i==null||i<0) return;
+  const col=i%3, row=Math.floor(i/3), dx=col-1, dy=row-1;
+  const gy=$('banner-guoshi'), mn=$('banner-monk');
+  if(gy){
+    gy.style.setProperty('--gx',(strong?4:3)*dx+'px'); gy.style.setProperty('--gr',(strong?3:2)*dx+'deg'); gy.style.setProperty('--gy',(strong?2:1)*dy+'px');
+  }
+  if(mn){
+    mn.style.setProperty('--gx',(-4*dx)+'px'); mn.style.setProperty('--gr',(-2.5*dx)+'deg'); mn.style.setProperty('--gy',(1.5*dy)+'px');
+  }
+}
+function resetBannerGaze(){
+  [$('banner-guoshi'),$('banner-monk')].forEach(function(el){ if(el){ el.style.setProperty('--gx','0px'); el.style.setProperty('--gr','0deg'); el.style.setProperty('--gy','0px'); } });
+}
+function clearBannerFx(){
+  const b=$('banner'); if(!b) return;
+  ['qi-warn','qi-sweep','caught','guoshi-steal'].forEach(function(c){ b.classList.remove(c); clearTimeout(b['_t_'+c]); });
+}
+function flyBook(book,cell){
+  if(!book||!cell) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r=cell.getBoundingClientRect(), br=$('banner').getBoundingClientRect();
+  const el=document.createElement('div'); el.className='flybook'+(book.gold?' gold':'');
+  const im=book.el&&book.el.querySelector('img');
+  if(im){ const cp=im.cloneNode(); cp.removeAttribute('style'); el.appendChild(cp); }
+  else { el.classList.add('plain'); el.textContent=book.title; }
+  el.style.left=(r.left+r.width*0.12)+'px'; el.style.top=(r.top+r.height*0.08)+'px';
+  el.style.width=(r.width*0.76)+'px'; el.style.height=(r.height*0.72)+'px';
+  document.body.appendChild(el);
+  const tx=(br.left+br.width*0.2)-(r.left+r.width*0.5), ty=(br.top+br.height*0.42)-(r.top+r.height*0.44);
+  const rot=(book.gold?12:7)+'deg';
+  try{
+    const an=el.animate([
+      {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+      {transform:'translate('+(tx*0.42)+'px,'+(ty*0.3-18)+'px) rotate(-8deg) scale('+(book.gold?1.02:0.96)+')',opacity:1,offset:0.45},
+      {transform:'translate('+tx+'px,'+ty+'px) rotate('+rot+') scale(.24)',opacity:0}
+    ],{duration:book.gold?520:430,easing:'cubic-bezier(.22,.75,.3,1)',fill:'forwards'});
+    an.onfinish=an.oncancel=function(){ if(el.parentNode) el.parentNode.removeChild(el); };
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },820);
+  }catch(e){ if(el.parentNode) el.parentNode.removeChild(el); }
+}
+function showQiWave(kind,idx){
+  const q=$('qiwave'); if(!q) return;
+  const gr=grid.getBoundingClientRect(), line=kind==='row'?[idx*3,idx*3+1,idx*3+2]:[idx,idx+3,idx+6];
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  line.forEach(function(i){ const r=cells[i].getBoundingClientRect(); x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom); });
+  q.style.setProperty('--x',(x0-gr.left)+'px'); q.style.setProperty('--y',(y0-gr.top)+'px');
+  q.style.setProperty('--w',(x1-x0)+'px'); q.style.setProperty('--h',(y1-y0)+'px');
+  void q.offsetWidth; q.className='on '+kind;
+  clearTimeout(q._t); q._t=setTimeout(function(){ q.className=''; },640);
+}
+function hideQiWave(){ const q=$('qiwave'); if(q){ clearTimeout(q._t); q.className=''; } }
+function ensureBannerFx(){
+  const cv=$('banner-fx'); if(!cv) return null;
+  const br=$('banner').getBoundingClientRect();
+  if(br.width<2||br.height<2) return null;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=Math.max(1,Math.round(br.width*dpr)), h=Math.max(1,Math.round(br.height*dpr));
+  if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
+  BFX=cv; BCTX=cv.getContext('2d'); BFXW=br.width; BFXH=br.height;
+  return cv;
+}
+function spawnBannerDust(n,power){
+  if(BFXW<=0||BFXH<=0) return;
+  const W=BFXW,H=BFXH;
+  for(let i=0;i<n;i++){
+    const k=Math.random();
+    BFXP.push({
+      x:W-54-k*18+(Math.random()-0.5)*10, y:H-11-Math.random()*9,
+      vx:-(10+Math.random()*24)*(power||1)*(0.6+k*0.7),
+      vy:-3-Math.random()*9, r:1.4+Math.random()*3.4,
+      life:0.55+Math.random()*0.75, t:0, seed:Math.random()*6.28
+    });
+  }
+  if(BFXP.length>140) BFXP.splice(0,BFXP.length-140);
+}
+function drawBroomArc(g,W,H,prog,dir,alpha){
+  const cx=W-44, cy=H-13;
+  const start=dir>0?Math.PI*1.06:Math.PI*1.94, span=Math.PI*0.78*dir;
+  const a0=start, a1=start+span*Math.max(0.12,prog);
+  g.save(); g.translate(cx,cy); g.scale(1,0.42);
+  const grad=g.createLinearGradient(-42,0,42,0);
+  grad.addColorStop(0,'rgba(255,214,120,0)'); grad.addColorStop(.5,'rgba(255,236,170,.95)'); grad.addColorStop(1,'rgba(255,214,120,0)');
+  g.strokeStyle=grad; g.lineWidth=4.2; g.lineCap='round';
+  g.globalAlpha=alpha; g.shadowColor='rgba(255,214,120,.9)'; g.shadowBlur=7;
+  g.beginPath(); g.arc(0,0,32,Math.min(a0,a1),Math.max(a0,a1)); g.stroke();
+  g.globalAlpha=alpha*0.55; g.lineWidth=1.8; g.beginPath(); g.arc(0,0,23,Math.min(a0,a1),Math.max(a0,a1)); g.stroke();
+  g.restore();
+}
+function updateBannerFx(dt,t){
+  const cv=ensureBannerFx(); if(!cv) return;
+  const W=BFXW,H=BFXH, g=BCTX;
+  const active=!!(S&&S.running&&!S.ended);
+  if(active){
+    const warn=S.sweep.phase==='warn', sweep=S.sweep.phase==='sweep';
+    BFX_T-=dt;
+    if(BFX_T<=0){
+      BFX_T=sweep?0.028:(warn?0.055:0.1);
+      spawnBannerDust(sweep?3:(warn?2:1),sweep?1.9:(warn?1.35:1));
+    }
+    BFX_AMB-=dt;
+    if(BFX_AMB<=0){ BFX_AMB=0.24; spawnBannerDust(1,0.55); }
+    if(BFX_SWEEP>0) BFX_SWEEP=Math.max(0,BFX_SWEEP-dt);
+  }
+  for(let i=BFXP.length-1;i>=0;i--){
+    const p=BFXP[i]; p.t+=dt;
+    p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=0.987; p.vy-=1.8*dt;
+    if(p.t>=p.life) BFXP.splice(i,1);
+  }
+  const dpr=cv.width/W;
+  g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  // layered dust: soft warm puffs + specks
+  for(const p of BFXP){
+    const k=p.t/p.life, a=1-k;
+    if(p.r>2.5){
+      g.save(); g.globalAlpha=a*0.2;
+      const rr2=p.r*(2.0+k*2.4), grd=g.createRadialGradient(p.x,p.y,0,p.x,p.y,rr2);
+      grd.addColorStop(0,'rgba(255,232,186,.9)'); grd.addColorStop(1,'rgba(255,214,150,0)');
+      g.fillStyle=grd; g.beginPath(); g.arc(p.x,p.y,rr2,0,6.28); g.fill(); g.restore();
+    } else {
+      g.save(); g.globalAlpha=a*0.58; g.fillStyle='#ffe4ae';
+      g.beginPath(); g.arc(p.x,p.y,p.r*(0.75+k*0.65),0,6.28); g.fill(); g.restore();
+    }
+  }
+  if(!active) return;
+  const phase=S.sweep.phase;
+  if(phase==='sweep'){
+    const u=Math.min(1,Math.max(0,1-(S.sweep.t||0)/1.05));
+    drawBroomArc(g,W,H,0.55+0.45*Math.sin(t*22)*0.4+0.35,1,0.85*(0.55+0.45*Math.sin(t*18)));
+  } else if(phase==='warn'){
+    const k=(t%0.42)/0.42;
+    if(k<0.55) drawBroomArc(g,W,H,k/0.55,1,0.45*Math.sin(k/0.55*Math.PI));
+  } else if(BFX_SWEEP>0){
+    const k=1-BFX_SWEEP/0.55;
+    drawBroomArc(g,W,H,0.2+k*0.8,1,Math.sin(k*Math.PI)*0.85);
+  } else {
+    // continuous idle sweeping synced to the 1.7s monk sway cycle
+    const c=(t%1.7)/1.7;
+    if(c<0.34){ const u=c/0.34; drawBroomArc(g,W,H,u,1,Math.sin(u*Math.PI)*0.62); }
+    else if(c>0.52&&c<0.86){ const u=(c-0.52)/0.34; drawBroomArc(g,W,H,u,-1,Math.sin(u*Math.PI)*0.5); }
+  }
+}
+function bannerBurst(){ spawnBannerDust(22,2.3); BFX_SWEEP=0.55; }
 function bestScore(){ try{return parseInt(localStorage.getItem('wuxia_jiumo_best')||'0',10)||0;}catch(e){return 0;} }
 function saveBest(v){ try{localStorage.setItem('wuxia_jiumo_best',String(v));}catch(e){} }
 
@@ -461,7 +702,9 @@ function cellOf(i){ return cells[i]; }
 
 function updateHud(){
   if(!S) return;
-  $('hud-time').textContent=String(Math.max(0,Math.ceil(TOTAL-S.elapsed)));
+  const left=Math.max(0,Math.ceil(TOTAL-S.elapsed));
+  $('hud-time').textContent=String(left);
+  const tp=document.querySelector('.pill.time'); if(tp) tp.classList.toggle('urgent',!!(S.running&&!S.ended&&left<=5));
   $('hud-lives').textContent='♥'.repeat(Math.max(0,S.lives))+'♡'.repeat(Math.max(0,3-S.lives));
   $('hud-score').textContent=String(S.score);
   if(S.combo>=2){
@@ -471,12 +714,12 @@ function updateHud(){
   } else comboEl.classList.remove('on');
 }
 
-function spawnBook(){
+function spawnBook(forceI,forceGold){
   const empty=[];
   for(let i=0;i<9;i++) if(!S.books[i] && !(S.sweep.phase==='sweep' && inLine(i,S.sweep.kind,S.sweep.idx))) empty.push(i);
   if(!empty.length) return;
-  const i=empty[Math.floor(Math.random()*empty.length)];
-  const gold=Math.random()<0.11;
+  const i=(forceI!=null&&empty.indexOf(forceI)>=0)?forceI:empty[Math.floor(Math.random()*empty.length)];
+  const gold=forceGold!=null?!!forceGold:Math.random()<0.11;
   const life=gold?1.15:(1.85-Math.min(0.45,S.elapsed*0.018)+Math.random()*0.18);
   let title='易筋经';
   if(!gold){
@@ -534,11 +777,18 @@ function popupAt(i,text,cls){
 
 function shakeGrid(){ grid.classList.remove('shake'); void grid.offsetWidth; grid.classList.add('shake'); }
 
-function startSweep(){
-  const kind=Math.random()<0.5?'row':'col';
-  const idx=Math.floor(Math.random()*3);
+function startSweep(forceKind,forceIdx){
+  const kind=forceKind||(Math.random()<0.5?'row':'col');
+  const idx=forceIdx!=null?forceIdx:Math.floor(Math.random()*3);
   S.sweep={phase:'warn',kind:kind,idx:idx,t:0};
-  for(let i=0;i<9;i++) if(inLine(i,kind,idx)) cellOf(i).classList.add('warn');
+  for(let i=0;i<9;i++) if(inLine(i,kind,idx)){
+    const c=cellOf(i);
+    c.classList.remove('warn','sweep');
+    c.style.setProperty('--d',String(kind==='row'?i%3:Math.floor(i/3)));
+    void c.offsetWidth; c.classList.add('warn');
+  }
+  aimBanner(kind==='row'?idx*3+1:idx+3,true);
+  const bn=$('banner'); if(bn){ bn.classList.remove('qi-sweep'); bn.classList.add('qi-warn'); }
   setToast((kind==='row'?'第 '+(idx+1)+' 排':'第 '+(idx+1)+' 列')+'经架：气墙将至！',1.1);
   beep(300,0.09,'sine',0.03);
 }
@@ -547,33 +797,46 @@ function beginSweepPhase(){
   for(let i=0;i<9;i++) if(inLine(i,S.sweep.kind,S.sweep.idx)){
     cellOf(i).classList.remove('warn'); cellOf(i).classList.add('sweep');
   }
+  const bn=$('banner');
+  if(bn){ bn.classList.remove('qi-warn'); bn.classList.add('qi-sweep'); clearTimeout(bn['_t_qi-sweep']); bn['_t_qi-sweep']=setTimeout(function(){ bn.classList.remove('qi-sweep'); },640); }
+  showQiWave(S.sweep.kind,S.sweep.idx);
+  bannerBurst();
+  whoosh(0.09);
   beep(190,0.2,'sawtooth',0.045);
 }
 function endSweep(){
   const {kind,idx}=S.sweep;
+  hideQiWave();
   for(let i=0;i<9;i++) if(inLine(i,kind,idx)){
     const c=cellOf(i);
     if(S.books[i]) removeBook(i,{});
     c.classList.remove('warn','sweep');
   }
+  const bn=$('banner'); if(bn){ bn.classList.remove('qi-warn','qi-sweep'); }
   S.sweep={phase:null,kind:null,idx:-1,t:0};
   const k=Math.min(1,S.elapsed/26);
   S.sweepTimer=3.3-1.1*k+Math.random()*0.5;
 }
 
-function tapCell(i){
+function tapCell(i,opts){
   if(!S||!S.running||S.ended) return;
   const sw=S.sweep;
   const inSweep=sw.phase==='sweep' && inLine(i,sw.kind,sw.idx);
+  const inWarn=sw.phase==='warn' && inLine(i,sw.kind,sw.idx);
   const b=S.books[i];
+  aimBanner(i,true);
+  retrigger(cellOf(i),'hit',140);
   if(inSweep){
     // caught by the qi wall (whether touching a book or the shelf)
     if(b){
+      const bn=$('banner'); if(bn){ bn.classList.remove('qi-warn','qi-sweep'); }
+      bannerClass('caught',480);
       removeBook(i,{caught:true});
       S.lives-=1; S.caught++; S.combo=0; S.score=Math.max(0,S.score-10);
       popupAt(i,'被抓 -10','bad');
       setToast('被扫地僧的气墙扫到！扣 1 条命',1.5);
-      shakeGrid(); beep(110,0.25,'sawtooth',0.06);
+      retrigger(document.querySelector('.pill.lives'),'hit',360);
+      shakeGrid(); whoosh(0.12); beep(110,0.25,'sawtooth',0.06);
       updateHud();
       if(S.lives<=0){ endGame('caught'); }
     } else {
@@ -586,14 +849,19 @@ function tapCell(i){
     // empty tap
     S.combo=0; popupAt(i,'扑空','gray'); updateHud(); return;
   }
-  // steal
+  // steal: fly the book to the banner thief before it is removed
+  flyBook(b,cellOf(i));
   S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
   const m=comboMult();
   const gain=b.value*m;
   S.score+=gain; S.stolen++;
-  popupAt(i,'+'+gain+(b.gold?' ★':''),b.gold?'':(m>1?'':''));
+  popupAt(i,'+'+gain+(b.gold?' ★':'')+(inWarn?' 抢偷':''),inWarn?'rescue':(b.gold?'':(m>1?'':'')));
   removeBook(i,{good:true});
+  bannerClass('guoshi-steal',190);
+  retrigger(document.querySelector('.pill.score'),'bump',240);
+  if(S.combo>=2) retrigger(comboEl,'pop',220);
   beep(b.gold?720:480+Math.min(360,S.combo*16),b.gold?0.16:0.055,'triangle',0.045);
+  if(inWarn) beep(880,0.05,'sine',0.03);
   // spawn replacement quicker? keep natural
   updateHud();
 }
@@ -611,6 +879,8 @@ function update(dt){
     b.t+=dt;
     const rem=1-b.t/b.life;
     if(b.lifeEl) b.lifeEl.style.width=Math.max(0,rem*100)+'%';
+    const urg=rem<0.32&&!b.gold;
+    if(!!b._urg!==urg){ b._urg=urg; if(b.el) b.el.classList.toggle('urgent',urg); }
     if(b.t>=b.life){
       // vanished quietly
       removeBook(i,{});
@@ -654,6 +924,9 @@ function endGame(reason){
     for(let i=0;i<9;i++){ cellOf(i).classList.remove('warn','sweep'); }
     S.sweep={phase:null,kind:null,idx:-1,t:0};
   }
+  hideQiWave(); clearBannerFx(); resetBannerGaze();
+  const tp=document.querySelector('.pill.time'); if(tp) tp.classList.remove('urgent');
+  comboEl.classList.remove('on','pop');
   const rank=rankFor(S.score);
   const isBest=S.score>bestScore();
   if(isBest) saveBest(S.score);
@@ -677,10 +950,19 @@ function loop(ts){
   let dt=(ts-last)/1000; last=ts;
   if(dt>0.05) dt=0.05;
   update(dt);
+  updateBannerFx(dt,ts/1000);
 }
 function startGame(){
-  // clear any books
-  for(let i=0;i<9;i++){ if(S&&S.books[i]) removeBook(i,{}); cellOf(i).classList.remove('warn','sweep'); }
+  // clear any books and transient interaction effects
+  for(let i=0;i<9;i++){
+    if(S&&S.books[i]) removeBook(i,{});
+    const c=cellOf(i); c.classList.remove('warn','sweep','hit','good','caught'); c.style.removeProperty('--d');
+  }
+  hideQiWave(); clearBannerFx(); resetBannerGaze();
+  BFXP.length=0; BFX_T=0; BFX_AMB=0; BFX_SWEEP=0;
+  comboEl.classList.remove('on','pop');
+  const lp=document.querySelector('.pill.lives'); if(lp) lp.classList.remove('hit');
+  const tp=document.querySelector('.pill.time'); if(tp) tp.classList.remove('urgent');
   $('intro').classList.add('hidden'); $('result').classList.add('hidden');
   $('cardmodal').classList.remove('on');
   newState(); S.running=true; updateHud();
@@ -696,7 +978,19 @@ grid.addEventListener('pointerdown',function(e){
   if(!c) return;
   tapCell(parseInt(c.dataset.i,10));
 },{passive:false});
+grid.addEventListener('pointermove',function(e){
+  const c=e.target.closest ? e.target.closest('.cell') : null;
+  if(c) aimBanner(parseInt(c.dataset.i,10),false);
+},{passive:true});
+grid.addEventListener('pointerleave',function(){ if(S&&S.running&&!S.ended) resetBannerGaze(); });
 grid.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.addEventListener('keydown',function(e){
+  if(!S||!S.running||S.ended||e.metaKey||e.ctrlKey||e.altKey) return;
+  let i=-1;
+  if(e.key>='1'&&e.key<='9') i=parseInt(e.key,10)-1;
+  else if(e.code&&/^Numpad[1-9]$/.test(e.code)) i=parseInt(e.code.slice(-1),10)-1;
+  if(i>=0){ e.preventDefault(); tapCell(i,{key:true}); }
+});
 $('btn-start').addEventListener('click',startGame);
 $('btn-again').addEventListener('click',startGame);
 
@@ -865,6 +1159,8 @@ window.__jiumo={
   state:function(){ return S; },
   tap:function(i){ tapCell(i); },
   spawn:function(){ spawnBook(); },
+  spawnAt:function(i,gold){ spawnBook(i,gold); },
+  sweep:function(kind,idx){ startSweep(kind,idx); },
   forceSweep:function(kind,idx,phase){
     if(!S) return;
     S.sweep={phase:phase||'warn',kind:kind||'row',idx:idx==null?0:idx,t:0};
@@ -872,7 +1168,9 @@ window.__jiumo={
   },
   end:function(reason){ endGame(reason||'time'); },
   card:function(){ return lastResult?drawCard(lastResult).toDataURL('image/png'):''; },
-  comboMult:comboMult
+  comboMult:comboMult,
+  banner:function(){ return {cls:$('banner').className, qiwave:$('qiwave').className, gy:$('banner-guoshi').style.getPropertyValue('--gx')||'0px', mn:$('banner-monk').style.getPropertyValue('--gx')||'0px', dust:BFXP.length}; },
+  flying:function(){ return document.querySelectorAll('.flybook').length; }
 };
 })();
 </script>
