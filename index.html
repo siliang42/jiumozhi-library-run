@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0f1622">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
 <title>藏经阁偷经 · 鸠摩智</title>
 <style>
 :root{
@@ -154,25 +155,31 @@ footer{padding:5px 12px max(7px,env(safe-area-inset-bottom));font-size:10.5px;co
       <rect x="172" y="10" width="16" height="20" rx="5" fill="#ffb347"/>
       <rect x="175" y="13" width="10" height="14" rx="4" fill="#ffd98a"/>
       <rect x="179" y="30" width="2" height="7" fill="#c9f24d"/>
-      <!-- 鸠摩智 -->
+      <!-- 鸠摩智 · 1997 TVB 配色绑定：红金高冠 + 明黄内袍 + 朱红金边袈裟 + 深色佛珠 -->
       <g transform="translate(62,58)">
         <ellipse cx="0" cy="26" rx="22" ry="5.5" fill="rgba(0,0,0,.4)"/>
-        <path d="M-17,25 Q-22,2 -10,-8 L10,-8 Q22,2 17,25 Z" fill="#8f1d1d" stroke="#2a0a0a" stroke-width="1.8"/>
-        <path d="M-12,22 Q-3,8 6,-6" stroke="#e8a33a" stroke-width="1.8" fill="none"/>
-        <path d="M11,22 Q6,8 0,-6" stroke="#c9402a" stroke-width="1.2" fill="none"/>
+        <path d="M-17,25 Q-22,2 -10,-8 L10,-8 Q22,2 17,25 Z" fill="#f2b23c" stroke="#2a1a12" stroke-width="1.8"/>
+        <path d="M-17,25 Q-20,10 -14,0 L-9,8 L-11,25 Z" fill="#d98f1f"/>
+        <path d="M-6,-8 L0,1 L6,-8 Z" fill="#fff3d6"/>
+        <path d="M11,-8 Q20,4 17,25 L-6,25 Q3,10 4,-6 Z" fill="#c62828" stroke="#2a0a0a" stroke-width="1.4"/>
+        <path d="M4,-6 Q3,10 -6,25" stroke="#ffd36b" stroke-width="2" fill="none"/>
+        <path d="M12,4 L8,25 M16,14 L2,20" stroke="#ffc83d" stroke-width="1" fill="none"/>
+        <g fill="#3a2418"><circle cx="-12" cy="1" r="1.9"/><circle cx="-8" cy="4.5" r="1.9"/><circle cx="-3" cy="6.5" r="1.9"/><circle cx="2" cy="7.5" r="1.9"/><circle cx="7" cy="6.5" r="1.9"/><circle cx="12" cy="4" r="1.9"/></g>
         <circle cx="0" cy="-18" r="10.5" fill="#f0cfae" stroke="#2a0a0a" stroke-width="1.6"/>
-        <path d="M-8,-21 Q-4,-25 -1,-21" stroke="#3b3330" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M1,-21 Q4,-25 8,-21" stroke="#3b3330" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M-8,-20.5 L-1.8,-23" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M1.8,-23 L8,-20.5" stroke="#2a1a12" stroke-width="2.2" stroke-linecap="round"/>
         <circle cx="-4" cy="-18" r="1.4" fill="#191714"/><circle cx="4" cy="-18" r="1.4" fill="#191714"/>
-        <circle cx="0" cy="-15" r="1.6" fill="#c21f1f"/>
-        <path d="M-11,-28 L11,-28 L8,-48 L-8,-48 Z" fill="#c21f1f" stroke="#2a0a0a" stroke-width="1.6"/>
+        <path d="M0,-14 Q-3,-13.5 -5,-12 M0,-14 Q3,-13.5 5,-12" stroke="#2a1a12" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M-1.6,-11 L0,-7.8 L1.6,-11 Z" fill="#2a1a12"/>
+        <path d="M-11,-28 L11,-28 L8,-48 L-8,-48 Z" fill="#c62828" stroke="#2a0a0a" stroke-width="1.6"/>
+        <path d="M-7.5,-30 L-5.8,-47 M7.5,-30 L5.8,-47 M0,-30 L0,-47" stroke="#ffd36b" stroke-width="1.2" fill="none"/>
         <rect x="-12" y="-31" width="24" height="4.5" fill="#ffc83d"/>
         <circle cx="0" cy="-45" r="2.4" fill="#ffe07a"/>
-        <path d="M-6,-48 L-11,-55 M6,-48 L11,-55" stroke="#ffc83d" stroke-width="1.3"/>
-        <!-- flame blade -->
+        <path d="M-9,-31 Q-14,-38 -12,-44 M9,-31 Q14,-38 12,-44" stroke="#ffd36b" stroke-width="1.3" fill="none"/>
         <g transform="translate(20,0) rotate(.3)">
           <path d="M0,0 Q18,-4 32,-14 Q17,3 2,7 Z" fill="#ff5a36"/>
           <path d="M3,2 Q16,-3 26,-10 Q15,1 4,5 Z" fill="#ffc83d"/>
+          <path d="M8,1 Q16,-2 22,-7 Q15,0 9,3 Z" fill="#fff3d6" opacity=".8"/>
         </g>
       </g>
       <!-- 扫地僧 -->
@@ -580,26 +587,44 @@ function drawCard(res){
   g.fillStyle='#2d2018'; g.fillRect(px,py,86,ph);
   const bookCols=['#ff5a36','#ffc83d','#2947ff','#17a398','#c9f24d','#7a5cff'];
   for(let r=0;r<4;r++){ for(let k=0;k<5;k++){ if((r*3+k)%4===3) continue; g.fillStyle=bookCols[(r+k)%bookCols.length]; g.fillRect(px+8+k*14,py+18+r*62+(k%2)*6,10,42); } g.fillStyle='#4a3627'; g.fillRect(px+4,py+56+r*62,74,5); }
-  // big 鸠摩智
+  // big 鸠摩智 (1997 TVB palette: red-gold crown, yellow inner robe, crimson kasaya, dark beads; original cartoon face)
   g.save(); g.translate(px+235,py+196); g.scale(2.6,2.6);
   g.fillStyle='rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(0,26,24,6,0,0,6.28); g.fill();
-  g.fillStyle='#8f1d1d'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.4; g.beginPath(); g.moveTo(-19,25); g.quadraticCurveTo(-24,2,-11,-9); g.lineTo(11,-9); g.quadraticCurveTo(24,2,19,25); g.closePath(); g.fill(); g.stroke();
-  g.strokeStyle='#e8a33a'; g.lineWidth=1.8; g.beginPath(); g.moveTo(-13,22); g.quadraticCurveTo(-3,8,7,-7); g.stroke();
+  g.fillStyle='#f2b23c'; g.strokeStyle='#2a1a12'; g.lineWidth=1.4; g.beginPath(); g.moveTo(-19,25); g.quadraticCurveTo(-24,2,-11,-9); g.lineTo(11,-9); g.quadraticCurveTo(24,2,19,25); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle='#d98f1f'; g.beginPath(); g.moveTo(-19,25); g.quadraticCurveTo(-22,12,-16,1); g.lineTo(-10,8); g.lineTo(-12,25); g.closePath(); g.fill();
+  g.fillStyle='#fff3d6'; g.beginPath(); g.moveTo(-6,-9); g.lineTo(0,1); g.lineTo(6,-9); g.closePath(); g.fill();
+  g.fillStyle='#c62828'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.3; g.beginPath(); g.moveTo(12,-9); g.quadraticCurveTo(21,5,18,25); g.lineTo(-6,25); g.quadraticCurveTo(4,10,5,-7); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle='#ffd36b'; g.lineWidth=2; g.beginPath(); g.moveTo(5,-7); g.quadraticCurveTo(4,10,-6,25); g.stroke();
+  g.strokeStyle='#ffc83d'; g.lineWidth=1; g.beginPath(); g.moveTo(12,4); g.lineTo(8,25); g.moveTo(17,14); g.lineTo(2,20); g.stroke();
+  [[-12,1],[-8,4.5],[-3,6.5],[2,7.5],[7,6.5],[12,4],[16,0]].forEach(function(p){
+    g.fillStyle='#3a2418'; g.beginPath(); g.arc(p[0],p[1],1.9,0,6.28); g.fill();
+    g.fillStyle='#7a5a3c'; g.beginPath(); g.arc(p[0]-0.6,p[1]-0.6,0.6,0,6.28); g.fill();
+  });
   g.fillStyle='#f0cfae'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.3; g.beginPath(); g.arc(0,-19,12,0,6.28); g.fill(); g.stroke();
-  g.strokeStyle='#3b3330'; g.lineWidth=2.2; g.lineCap='round';
-  g.beginPath(); g.moveTo(-9,-24); g.quadraticCurveTo(-4,-28,-1,-23); g.stroke();
-  g.beginPath(); g.moveTo(1,-23); g.quadraticCurveTo(4,-28,9,-24); g.stroke();
-  g.fillStyle='#191714'; [-4.5,4.5].forEach(function(ex){g.beginPath();g.arc(ex,-20,1.6,0,6.28);g.fill();});
-  g.fillStyle='#c21f1f'; g.beginPath(); g.arc(0,-17,1.9,0,6.28); g.fill();
-  g.strokeStyle='#5a2a1a'; g.lineWidth=1.6; g.beginPath(); g.moveTo(-4,-12); g.quadraticCurveTo(0,-9,4,-12); g.stroke();
-  g.fillStyle='#c21f1f'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.5; g.beginPath(); g.moveTo(-12,-30); g.lineTo(12,-30); g.lineTo(9,-52); g.lineTo(-9,-52); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle='#2a1a12'; g.lineWidth=2.2; g.lineCap='round';
+  g.beginPath(); g.moveTo(-9,-22); g.lineTo(-1.8,-24.5); g.stroke();
+  g.beginPath(); g.moveTo(1.8,-24.5); g.lineTo(9,-22); g.stroke();
+  g.fillStyle='#191714'; [-4.5,4.5].forEach(function(ex){g.beginPath();g.arc(ex,-19.5,1.6,0,6.28);g.fill();});
+  g.fillStyle='#fff'; [-4.8,4.2].forEach(function(ex){g.beginPath();g.arc(ex,-20.2,0.5,0,6.28);g.fill();});
+  g.strokeStyle='#2a1a12'; g.lineWidth=1.4;
+  g.beginPath(); g.moveTo(0,-14.5); g.quadraticCurveTo(-3.2,-14,-5.5,-12.8); g.stroke();
+  g.beginPath(); g.moveTo(0,-14.5); g.quadraticCurveTo(3.2,-14,5.5,-12.8); g.stroke();
+  g.fillStyle='#2a1a12'; g.beginPath(); g.moveTo(-1.8,-11.2); g.lineTo(0,-7.2); g.lineTo(1.8,-11.2); g.closePath(); g.fill();
+  g.fillStyle='#c62828'; g.strokeStyle='#2a0a0a'; g.lineWidth=1.4; g.beginPath(); g.moveTo(-12,-30); g.lineTo(12,-30); g.lineTo(8,-54); g.lineTo(-8,-54); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle='#ffd36b'; g.lineWidth=1.3;
+  g.beginPath(); g.moveTo(-8,-32); g.lineTo(-6,-53); g.stroke();
+  g.beginPath(); g.moveTo(8,-32); g.lineTo(6,-53); g.stroke();
+  g.beginPath(); g.moveTo(-2.8,-32); g.lineTo(-2.2,-53); g.stroke();
+  g.beginPath(); g.moveTo(2.8,-32); g.lineTo(2.2,-53); g.stroke();
   g.fillStyle='#ffc83d'; g.fillRect(-13,-34,26,5);
-  g.fillStyle='#ffe07a'; g.beginPath(); g.arc(0,-49,2.6,0,6.28); g.fill();
-  g.strokeStyle='#ffc83d'; g.lineWidth=1.4; g.beginPath(); g.moveTo(-7,-52); g.lineTo(-12,-59); g.moveTo(7,-52); g.lineTo(12,-59); g.stroke();
-  // flame blade
+  g.fillStyle='#ffe07a'; g.beginPath(); g.arc(0,-57,2.6,0,6.28); g.fill();
+  g.strokeStyle='#ffd36b'; g.lineWidth=1.4;
+  g.beginPath(); g.moveTo(-11,-32); g.quadraticCurveTo(-16,-39,-13,-45); g.stroke();
+  g.beginPath(); g.moveTo(11,-32); g.quadraticCurveTo(16,-39,13,-45); g.stroke();
   g.save(); g.translate(22,0); g.rotate(.3);
-  g.fillStyle='#ff5a36'; g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(22,-5,38,-17); g.quadraticCurveTo(20,4,3,9); g.closePath(); g.fill();
-  g.fillStyle='#ffc83d'; g.beginPath(); g.moveTo(3,3); g.quadraticCurveTo(19,-4,31,-13); g.quadraticCurveTo(18,2,5,7); g.closePath(); g.fill();
+  g.fillStyle='#ff5a36'; g.beginPath(); g.moveTo(0,0); g.quadraticCurveTo(22,-5,40,-18); g.quadraticCurveTo(20,4,3,9); g.closePath(); g.fill();
+  g.fillStyle='#ffc83d'; g.beginPath(); g.moveTo(3,3); g.quadraticCurveTo(19,-4,33,-14); g.quadraticCurveTo(18,2,5,7); g.closePath(); g.fill();
+  g.globalAlpha=0.8; g.fillStyle='#fff3d6'; g.beginPath(); g.moveTo(8,1); g.quadraticCurveTo(19,-4,28,-11); g.quadraticCurveTo(17,0,9,3); g.closePath(); g.fill(); g.globalAlpha=1;
   g.restore();
   g.restore();
   // small sweeping monk right
